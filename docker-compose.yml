@@ -1,0 +1,45 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - showly-mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8080
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-local}
+      APP_LOCAL_MONGODB_URI: mongodb://mongo:27017/showly
+      MONGODB_URI: ${MONGODB_URI:-}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the root .env file}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-3600000}
+      SHOWLY_SEED_ADMIN_PASSWORD: ${SHOWLY_SEED_ADMIN_PASSWORD:?Set SHOWLY_SEED_ADMIN_PASSWORD in the root .env file}
+      SHOWLY_SEED_USER_PASSWORD: ${SHOWLY_SEED_USER_PASSWORD:?Set SHOWLY_SEED_USER_PASSWORD in the root .env file}
+      OMDB_API_KEY: ${OMDB_API_KEY:-}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  showly-mongo-data:

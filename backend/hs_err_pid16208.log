@@ -1,0 +1,276 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 264241152 bytes. Error detail: G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3564), pid=16208, tid=26240
+#
+# JRE version:  (24.0.1+9) (build )
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (24.0.1+9-30, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dnet.bytebuddy.agent.attacher.dump= net.bytebuddy.agent.Attacher com.sun.tools.attach.VirtualMachine 4816 C:\Users\yashi\AppData\Local\Temp\showly-m2\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar false 
+
+Host: 13th Gen Intel(R) Core(TM) i5-13500H, 16 cores, 15G,  Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+Time: Sat Nov 28 20:56:19 2026 India Standard Time elapsed time: 0.028699 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000015d29205f30):  JavaThread "Unknown thread" [_thread_in_vm, id=26240, stack(0x000000136a100000,0x000000136a200000) (1024K)]
+
+Stack: [0x000000136a100000,0x000000136a200000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x730739]  (no source info available)
+V  [jvm.dll+0x8d9b23]  (no source info available)
+V  [jvm.dll+0x8dc00d]  (no source info available)
+V  [jvm.dll+0x8dc683]  (no source info available)
+V  [jvm.dll+0x2aa086]  (no source info available)
+V  [jvm.dll+0x72cc65]  (no source info available)
+V  [jvm.dll+0x72059a]  (no source info available)
+V  [jvm.dll+0x390cea]  (no source info available)
+V  [jvm.dll+0x3989f6]  (no source info available)
+V  [jvm.dll+0x38523e]  (no source info available)
+V  [jvm.dll+0x3854f8]  (no source info available)
+V  [jvm.dll+0x35d0cc]  (no source info available)
+V  [jvm.dll+0x35dd8d]  (no source info available)
+V  [jvm.dll+0x89d28f]  (no source info available)
+V  [jvm.dll+0x3f985d]  (no source info available)
+V  [jvm.dll+0x8858e6]  (no source info available)
+V  [jvm.dll+0x495f3e]  (no source info available)
+V  [jvm.dll+0x497d11]  (no source info available)
+C  [jli.dll+0x52a1]  (no source info available)
+C  [ucrtbase.dll+0x2cd30]  (no source info available)
+C  [KERNEL32.DLL+0x2dda7]  (no source info available)
+C  [ntdll.dll+0xc9c5c]  (no source info available)
+
+Lock stack of current Java thread (top to bottom):
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ffe42d3f318, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x0000015d2b5b7590 WorkerThread "GC Thread#0"                     [id=25628, stack(0x000000136a200000,0x000000136a300000) (1024K)]
+  0x0000015d2b5cc7c0 ConcurrentGCThread "G1 Main Marker"            [id=1264, stack(0x000000136a300000,0x000000136a400000) (1024K)]
+  0x0000015d2b5ce960 WorkerThread "G1 Conc#0"                       [id=26464, stack(0x000000136a400000,0x000000136a500000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffe424714ea]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ffe42dc45b0] Heap_lock - owner thread: 0x0000015d29205f30
+
+Heap address: 0x0000000704e00000, size: 4018 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0xffffffffffffffff, Narrow klass shift: -1
+Encoding Range: [0xffffffffffffffff - 0x000000007fffffff), (2147483648 bytes)
+Klass Range:    [0x0000000000000000 - 0x0000000000000000), (0 bytes)
+Klass ID Range:  [4294967295 - 0) (1)
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 4 size 8 Array Of Cards #cards 16 size 48 Howl #buckets 8 coarsen threshold 3686 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 4096
+
+Heap:
+ garbage-first heap   total reserved 4114432K, committed 0K, used 0K [0x0000000704e00000, 0x0000000800000000)
+  region size 2048K, 0 young (0K), 0 survivors (0K)
+
+[error occurred during error reporting (printing heap information), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffe4288e3e9]
+GC Heap History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.008 Loaded shared library C:\Program Files\Java\jdk-24\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff720070000 - 0x00007ff720080000 	C:\Program Files\Java\jdk-24\bin\java.exe
+0x00007fff2cc30000 - 0x00007fff2ce9c000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007fff2b970000 - 0x00007fff2ba3b000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007fff2a4e0000 - 0x00007fff2a8e9000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007fff2a2c0000 - 0x00007fff2a40c000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffee2dd0000 - 0x00007ffee2de6000 	C:\Program Files\Java\jdk-24\bin\jli.dll
+0x00007fff2c150000 - 0x00007fff2c32e000 	C:\WINDOWS\System32\USER32.dll
+0x00007fff2a420000 - 0x00007fff2a447000 	C:\WINDOWS\System32\win32u.dll
+0x00007fff2b940000 - 0x00007fff2b96b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007fff2a190000 - 0x00007fff2a2b9000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007fff29dd0000 - 0x00007fff29e73000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffeccc90000 - 0x00007ffecccab000 	C:\Program Files\Java\jdk-24\bin\VCRUNTIME140.dll
+0x00007fff05fa0000 - 0x00007fff06231000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd\COMCTL32.dll
+0x00007fff2af60000 - 0x00007fff2b009000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007fff2bbe0000 - 0x00007fff2bc11000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007fff064b0000 - 0x00007fff064bc000 	C:\Program Files\Java\jdk-24\bin\vcruntime140_1.dll
+0x00007ffeaabc0000 - 0x00007ffeaac4e000 	C:\Program Files\Java\jdk-24\bin\msvcp140.dll
+0x00007ffe42100000 - 0x00007ffe42ea2000 	C:\Program Files\Java\jdk-24\bin\server\jvm.dll
+0x00007fff2a8f0000 - 0x00007fff2a9ac000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007fff2b610000 - 0x00007fff2b6b8000 	C:\WINDOWS\System32\sechost.dll
+0x00007fff2b6c0000 - 0x00007fff2b7d8000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007fff2c0c0000 - 0x00007fff2c140000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007fff16460000 - 0x00007fff1646b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007fff20f50000 - 0x00007fff20f86000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007fff29c20000 - 0x00007fff29c7e000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007fff29c00000 - 0x00007fff29c15000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007fff28560000 - 0x00007fff2857b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007fff055e0000 - 0x00007fff055ea000 	C:\Program Files\Java\jdk-24\bin\jimage.dll
+0x00007fff26dd0000 - 0x00007fff2701c000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007fff2aa60000 - 0x00007fff2ae05000 	C:\WINDOWS\System32\combase.dll
+0x00007fff2b7e0000 - 0x00007fff2b8ba000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffef79b0000 - 0x00007ffef79eb000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007fff2a0d0000 - 0x00007fff2a17c000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffecc520000 - 0x00007ffecc53e000 	C:\Program Files\Java\jdk-24\bin\java.dll
+0x00007fff2ba40000 - 0x00007fff2bbd9000 	C:\WINDOWS\System32\ole32.dll
+0x00007fff2c340000 - 0x00007fff2caf0000 	C:\WINDOWS\System32\SHELL32.dll
+
+JVMTI agents: none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Java\jdk-24\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd;C:\Program Files\Java\jdk-24\bin\server
+
+VM Arguments:
+jvm_args: -Dnet.bytebuddy.agent.attacher.dump= 
+java_command: net.bytebuddy.agent.Attacher com.sun.tools.attach.VirtualMachine 4816 C:\Users\yashi\AppData\Local\Temp\showly-m2\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar false 
+java_class_path (initial): C:\Users\yashi\AppData\Local\Temp\showly-m2\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 12                                        {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 13                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 2097152                                   {product} {ergonomic}
+   size_t InitialHeapSize                          = 264241152                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MarkStackSizeMax                         = 536870912                                 {product} {ergonomic}
+   size_t MaxHeapSize                              = 4213178368                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 2097152                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 7602176                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122093568                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 121962496                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 4213178368                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Environment Variables:
+PATH=C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\MongoDB\Server\8.0\bin;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Program Files\Git\cmd;C:\Program Files\cursor\resources\app\bin;C:\Program Files\WireGuard\;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\PostgreSQL\18\bin;C:\Users\yashi\AppData\Local\nvm;C:\nvm4w\nodejs;C:\Program Files\Amazon\AWSCLIV2\;C:\Users\yashi\AppData\Local\Programs\Python\Python311\Scripts\;C:\Users\yashi\AppData\Local\Programs\Python\Python311\;C:\Users\yashi\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\yashi\AppData\Local\Programs\Python\Python313\;C:\Users\yashi\AppData\Local\Programs\Python\Launcher\;C:\Users\yashi\AppData\Local\Microsoft\WindowsApps;C:\Users\yashi\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\MongoDB\Server\8.0\bin;C:\Users\yashi\AppData\Local\Programs\mongosh\;C:\Users\yashi\AppData\Local\GitHubDesktop\bin;C:\Program Files (x86)\MongoDB Atlas CLI\;C:\Program Files\PostgreSQL\18\bin;C:\Users\yashi\AppData\Local\nvm;C:\nvm4w\nodejs;C:\Users\yashi\Downloads\apache-maven-3.9.14\bin;C:\Users\yashi\Downloads\apache-maven-3.9.14-bin;C:\Users\yashi\Downloads\apache-maven-3.9.14\bin;C:\Users\yashi\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;;c:\Users\yashi\AppData\Local\Programs\Microsoft VS Code\e646868227\resources\app\node_modules.asar.unpacked\@vscode\ripgrep-universal\bin\win32-x64
+USERNAME=yashi
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 186 Stepping 2, GenuineIntel
+TMP=C:\Users\yashi\AppData\Local\Temp
+TEMP=C:\Users\yashi\AppData\Local\Temp
+
+
+
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+OS uptime: 1 days 22:35 hours
+Hyper-V role detected
+
+CPU: total 16 (initial active 16) (8 cores per cpu, 2 threads per core) family 6 model 186 stepping 2 microcode 0x4114, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, serialize, rdtscp, rdpid, fsrm, gfni, f16c, cet_ibt, cet_ss
+Processor Information for processor 0
+  Max Mhz: 2600, Current Mhz: 2600, Mhz Limit: 2600
+Processor Information for processor 1
+  Max Mhz: 2600, Current Mhz: 2600, Mhz Limit: 2600
+Processor Information for processor 2
+  Max Mhz: 2600, Current Mhz: 2600, Mhz Limit: 2600
+Processor Information for processor 3
+  Max Mhz: 2600, Current Mhz: 2600, Mhz Limit: 2600
+Processor Information for processor 4
+  Max Mhz: 2600, Current Mhz: 2600, Mhz Limit: 2600
+Processor Information for processor 5
+  Max Mhz: 2600, Current Mhz: 2600, Mhz Limit: 2600
+Processor Information for processor 6
+  Max Mhz: 2600, Current Mhz: 2600, Mhz Limit: 2600
+Processor Information for processor 7
+  Max Mhz: 2600, Current Mhz: 2600, Mhz Limit: 2600
+Processor Information for processor 8
+  Max Mhz: 2600, Current Mhz: 1900, Mhz Limit: 1898
+Processor Information for processor 9
+  Max Mhz: 2600, Current Mhz: 1900, Mhz Limit: 1898
+Processor Information for processor 10
+  Max Mhz: 2600, Current Mhz: 1900, Mhz Limit: 1898
+Processor Information for processor 11
+  Max Mhz: 2600, Current Mhz: 1900, Mhz Limit: 1898
+Processor Information for processor 12
+  Max Mhz: 2600, Current Mhz: 1900, Mhz Limit: 1898
+Processor Information for processor 13
+  Max Mhz: 2600, Current Mhz: 1900, Mhz Limit: 1898
+Processor Information for processor 14
+  Max Mhz: 2600, Current Mhz: 1900, Mhz Limit: 1898
+Processor Information for processor 15
+  Max Mhz: 2600, Current Mhz: 1900, Mhz Limit: 1898
+
+Memory: 4k page, system-wide physical 16071M (1455M free)
+TotalPageFile size 20167M (AvailPageFile size 63M)
+current process WorkingSet (physical memory assigned to process): 14M, peak: 14M
+current process commit charge ("private bytes"): 71M, peak: 323M
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (24.0.1+9-30) for windows-amd64 JRE (24.0.1+9-30), built on 2025-03-05T07:23:45Z with MS VC++ 17.6 (VS2022)
+
+END.
